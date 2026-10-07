@@ -1,10 +1,12 @@
 import SwiftUI
+import SwiftData
 
 @main struct SimpleInvoicesApp: App {
     var body: some Scene {
         WindowGroup {
             TabView {
                 InvoiceListView()
+                    .modelContainer(for: Invoice.self)
                     .tabItem {
                         Label("Invoices", systemImage: "text.document")
                     }
