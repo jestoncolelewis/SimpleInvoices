@@ -6,7 +6,6 @@ import SwiftData
         WindowGroup {
             TabView {
                 InvoiceListView()
-                    .modelContainer(for: Invoice.self)
                     .tabItem {
                         Label("Invoices", systemImage: "text.document")
                     }
@@ -24,6 +23,7 @@ import SwiftData
                     }
             }
         }
+        .modelContainer(for: [Invoice.self, Client.self])
         Settings {
             SettingsView()
         }
