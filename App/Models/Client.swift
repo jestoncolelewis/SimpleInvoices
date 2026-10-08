@@ -3,16 +3,16 @@ import SwiftData
 
 @Model
 class Client {
-    var name: String
+    var clientName: String
     
-    init(name:String) {
-        self.name = name
+    init(clientName:String) {
+        self.clientName = clientName
     }
     
     static let sampleData = [
-        Client(name: "TMN Events"),
-        Client(name: "AP Live"),
-        Client(name: "Sun Valley Writers Conference"),
-        Client(name: "A2 Audio")
+        Client(clientName: "TMN Events"),
+        Client(clientName: "AP Live"),
+        Client(clientName: "Sun Valley Writers Conference"),
+        Client(clientName: "A2 Audio")
     ]
 }
