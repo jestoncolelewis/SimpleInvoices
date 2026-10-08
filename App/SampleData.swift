@@ -15,6 +15,10 @@ class SampleData {
         Invoice.sampleData.first!
     }
     
+    var client: Client {
+        Client.sampleData.first!
+    }
+    
     private init() {
         let schema = Schema([
             Invoice.self
@@ -35,6 +39,9 @@ class SampleData {
     private func insertSampleData() {
         for invoice in Invoice.sampleData {
             context.insert(invoice)
+        }
+        for client in Client.sampleData {
+            context.insert(client)
         }
     }
 }
