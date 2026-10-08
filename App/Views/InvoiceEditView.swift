@@ -15,9 +15,6 @@ struct InvoiceEditView: View {
             TextField(value:$invoice.total, format: .number) {
                 Text("Invoice Total")
             }
-            Button("Save") {
-                
-            }
         }
         .navigationTitle("Invoice")
         .padding()
