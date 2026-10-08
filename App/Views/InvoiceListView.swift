@@ -7,8 +7,11 @@ struct InvoiceListView: View {
     
     var body: some View {
         NavigationSplitView {
-            List(invoices, id: \.invoiceNumber) { invoice in
-                NavigationLink("Invoice \(invoice.invoiceNumber)", destination: InvoiceEditView(invoice: invoice))
+            List{
+                ForEach(invoices) { invoice in
+                    NavigationLink("Invoice \(invoice.invoiceNumber)", destination: InvoiceEditView(invoice: invoice))
+                }
+                .onDelete(perform: deleteInvoice(indexes:)) // iOS specific?
             }
             .toolbar {
                 ToolbarItem {
@@ -23,6 +26,12 @@ struct InvoiceListView: View {
     
     private func addInvoice() {
         context.insert(Invoice(invoiceNumber: 0, clientName: "", total: 0))
+    }
+    
+    private func deleteInvoice(indexes: IndexSet) {
+        for index in indexes {
+            context.delete(invoices[index])
+        }
     }
 }
 
