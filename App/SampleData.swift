@@ -43,5 +43,7 @@ class SampleData {
         for client in Client.sampleData {
             context.insert(client)
         }
+        
+        Client.sampleData[0].invoices.insert(Invoice.sampleData[0], at: 0)
     }
 }

@@ -4,6 +4,7 @@ import SwiftData
 @Model
 class Client {
     var clientName: String
+    var invoices = [Invoice]()
     
     init(clientName:String) {
         self.clientName = clientName

@@ -11,10 +11,9 @@ struct InvoiceListView: View {
                 ForEach(invoices) { invoice in
                     NavigationLink("Invoice \(invoice.invoiceNumber)", destination: InvoiceEditView(invoice: invoice))
                 }
-                .onDelete(perform: deleteInvoice(indexes:)) // iOS specific?
             }
             .toolbar {
-                ToolbarItem {
+                ToolbarItem(placement: .navigation) {
                     Button("Add invoice", systemImage: "plus", action: addInvoice)
                 }
             }
@@ -25,7 +24,7 @@ struct InvoiceListView: View {
     }
     
     private func addInvoice() {
-        context.insert(Invoice(invoiceNumber: 0, clientName: "", total: 0))
+        context.insert(Invoice(invoiceNumber: 0, total: 0))
     }
     
     private func deleteInvoice(indexes: IndexSet) {
